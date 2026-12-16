@@ -1,7 +1,7 @@
 # Rohit Pathak
 
-> Technical Product Manager for capital projects and Gen AI, based in Abu Dhabi.
-> Experience at Hexagon AB and Nestlé (10+ years). Personal site with an interview agent (rohit.agent) grounded on CV and case studies.
+> Technical Product Manager for plant and process digitalization, based in Abu Dhabi.
+> Twelve years at Hexagon Asset Lifecycle Intelligence, previously in manufacturing at Hitachi and Nestlé.
 
 Site: https://www.rohitpathak.com/
 Canonical contact: pathak.a.rohit@gmail.com
@@ -11,8 +11,7 @@ Calendly: https://calendly.com/pathak-a-rohit/30min
 
 ## Pages
 
-- [Home](https://www.rohitpathak.com/): Profile, CV, LinkedIn, and rohit.agent interview chat
-- [Hello / interview deep-link](https://www.rohitpathak.com/hello): Opens the interview agent
+- [Home](https://www.rohitpathak.com/): Plant engineering, industrial AI, projects and résumé
 - [Volve Field RAG Explorer](https://www.rohitpathak.com/geo-agentic-int): Operational data AI agent demo
 - [AutoSignal](https://www.rohitpathak.com/autosignal/): NHTSA-backed vehicle research AI demo
 
@@ -27,10 +26,6 @@ Rohit Pathak is a Technical Product Manager focused on complex industrial and ca
 - AutoSignal — NHTSA-backed vehicle research (TSBs, recalls, complaints in plain language)
 - AI Agents & NL Querying — natural-language agents over operational / subsurface data
 - Enterprise AI Copilot System — LLM-based agents for complex 3D engineering workflows
-
-## How to interview him online
-
-Use rohit.agent on the home page (https://www.rohitpathak.com/#interview). It retrieves from his CV, case studies, and interview corpus. Fair game: work history, availability, notice period, failures, how he builds products.
 
 ## Optional
 

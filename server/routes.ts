@@ -16,7 +16,9 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   // POST /api/agent/chat — the interview agent (SSE streaming).
-  app.post("/api/agent/chat", handleAgentChat);
+  if (process.env.ENABLE_INTERVIEW_CHAT === "true") {
+    app.post("/api/agent/chat", handleAgentChat);
+  }
 
   if (JEV_UPSTREAM) {
     app.use(

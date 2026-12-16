@@ -40,6 +40,14 @@ export function serveStatic(app: Express) {
   mountAutosignal(app, path.join(distPath, "autosignal"));
   mountU100(app, path.join(distPath, "u100"));
 
+  app.get("/hello", (_req, res) => res.redirect(302, "/"));
+  // Keep the legacy SPA entry point for the project routes.
+  app.get(["/", "/index.html", "/portfolio.html"], (_req, res) => {
+    res.sendFile(path.join(distPath, "portfolio.html"));
+  });
+  app.use("/plant", express.static(path.join(distPath, "plant"), {
+    immutable: true, maxAge: "1y", index: false, fallthrough: false,
+  }));
   app.use(express.static(distPath));
 
   // fall through to index.html if the file doesn't exist
