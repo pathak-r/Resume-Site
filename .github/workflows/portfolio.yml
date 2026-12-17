@@ -1,0 +1,76 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - 'server/**'
+      - 'shared/**'
+      - 'script/**'
+      - 'attached_assets/**'
+      - 'agent-corpus/**'
+      - 'package*.json'
+      - '*.ts'
+      - 'tsconfig.json'
+      - 'postcss.config.js'
+      - 'components.json'
+      - 'railway.toml'
+      - '.railwayignore'
+      - '.github/workflows/portfolio.yml'
+permissions: {}
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: portfolio-production
+      url: https://www.rohitpathak.com/
+    timeout-minutes: 15
+    steps:
+      - name: Deploy the pushed commit and wait for Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        shell: python
+        run: |
+          import json, os, time, urllib.request
+
+          def railway(query, **variables):
+              req = urllib.request.Request(
+                  "https://backboard.railway.com/graphql/v2",
+                  data=json.dumps({"query": query, "variables": variables}).encode(),
+                  headers={"Content-Type": "application/json",
+                           "User-Agent": "RohitPortfolioDeploy/1.0",
+                           "Project-Access-Token": os.environ["RAILWAY_TOKEN"]})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  result = json.load(response)
+              if result.get("errors"):
+                  raise RuntimeError(result["errors"][0]["message"])
+              return result["data"]
+
+          sha = os.environ["GITHUB_SHA"]
+          deployment = railway("""
+              mutation Publish($sha: String!) {
+                serviceInstanceDeployV2(
+                  serviceId: "8a823549-7c02-41da-a253-8307c898cbf7"
+                  environmentId: "a09e6d45-2f5d-4ed6-9915-78423fc4736e"
+                  commitSha: $sha)
+              }""", sha=sha)["serviceInstanceDeployV2"]
+          print(f"Railway deployment {deployment} for {sha}", flush=True)
+          for attempt in range(75):
+              time.sleep(10)
+              try:
+                  info = railway("query State($id: String!) {deployment(id: $id){status meta}}", id=deployment)["deployment"]
+              except (TimeoutError, urllib.error.URLError):
+                  continue
+              status = info["status"]
+              print(status, flush=True)
+              if status == "SUCCESS":
+                  if info["meta"].get("commitHash") != sha:
+                      raise RuntimeError("Railway reported a different commit")
+                  break
+              if status in {"FAILED", "CRASHED", "REMOVED", "SKIPPED", "CANCELED"}:
+                  raise RuntimeError(status)
+          else:
+              raise TimeoutError("Deployment has not finished")
